@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Mengchou (Matthews) Chey</title>
+  <!-- PDF.js for automatic high-res rendering of uploaded PDF certificates -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    /* ==========================================================================
+       1. BASE & STRICT BLACK-AND-WHITE LIGHT-MODE VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-workspace: #f2f2f2;
+      --bg-toolbar: #f8f8f8;
+      --bg-paper: #ffffff;
+      --ink-primary: #000000;
+      --ink-body: #111111;
+      --ink-muted: #444444;
+      --border-strong: #000000;
+      --border-subtle: #d4d4d4;
+      --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --active-font: var(--font-sans);
+      --base-font-size: 9.8pt;
+      --section-gap: 13px;
+      --entry-gap: 9px;
+      --line-height: 1.4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-workspace);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. TOP INTERACTIVE CONTROL TOOLBAR (HIDDEN ON PRINT / PDF)
+       ========================================================================== */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-brand {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      padding-right: 8px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .btn {
+      appearance: none;
+      background-color: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      border-radius: 3px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .btn:hover {
+      background-color: #eaeaea;
+    }
+
+    .btn:active {
+      background-color: #dcdcdc;
+    }
+
+    .btn-primary {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #262626;
+      color: #ffffff;
+    }
+
+    .control-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid #bdbdbd;
+      border-radius: 3px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      color: #111111;
+    }
+
+    .control-pill label {
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .control-pill select,
+    .control-pill input[type="range"] {
+      font-size: 11.5px;
+      font-family: var(--font-sans);
+      color: #000000;
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .control-pill input[type="range"] {
+      width: 64px;
+      accent-color: #000000;
+    }
+
+    .save-status {
+      font-size: 11px;
+      color: #444444;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       3. NOTIFICATION TOAST & MODAL (NO ALERT/CONFIRM)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 2000;
+      background-color: #000000;
+      color: #ffffff;
+      border: 1px solid #000000;
+      border-radius: 3px;
+      padding: 10px 14px;
+      font-size: 12px;
+      max-width: 340px;
+      line-height: 1.4;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 1.5px solid #000000;
+      border-radius: 4px;
+      max-width: 380px;
+      width: 100%;
+      padding: 18px;
+      color: #000000;
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-box p {
+      margin: 0 0 16px 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #222222;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       4. A4 RESUME SHEET & INLINE EDITING UX
+       ========================================================================== */
+    .workspace {
+      padding: 24px 16px 48px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .resume-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background-color: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: var(--active-font);
+      font-size: var(--base-font-size);
+      line-height: var(--line-height);
+      padding: 13mm 16mm 14mm 16mm;
+      border: 1px solid #000000;
+      position: relative;
+    }
+
+    @media screen and (max-width: 840px) {
+      .resume-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 18px 16px;
+      }
+    }
+
+    /* Subtle hover & focus indicators for editable elements */
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 2px;
+      transition: background-color 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: #f7f7f7;
+      box-shadow: 0 0 0 1px #cccccc;
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: #f4f4f4;
+      box-shadow: 0 0 0 1.5px #000000;
+    }
+
+    /* ==========================================================================
+       5. HEADER & CLICKABLE PHOTO FRAME
+       ========================================================================== */
+    .resume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #000000;
+    }
+
+    .header-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .candidate-name {
+      font-size: 2.05em;
+      font-weight: 700;
+      color: #000000;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 3px 0;
+    }
+
+    .candidate-headline {
+      font-size: 1.08em;
+      font-weight: 600;
+      color: #111111;
+      margin: 0 0 6px 0;
+    }
+
+    .contact-grid {
+      font-size: 0.93em;
+      color: #222222;
+      line-height: 1.45;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+    }
+
+    .contact-item.hidden-field {
+      display: none !important;
+    }
+
+    .contact-sep {
+      color: #666666;
+      user-select: none;
+    }
+
+    /* Photo Frame (35mm x 45mm standard aspect ratio) */
+    .photo-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .photo-frame {
+      width: 31mm;
+      height: 39mm;
+      border: 1px solid #000000;
+      background-color: #fafafa;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      user-select: none;
+    }
+
+    .photo-frame:hover {
+      background-color: #f0f0f0;
+    }
+
+    .photo-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: none;
+    }
+
+    .photo-frame.has-photo img {
+      display: block;
+    }
+
+    .photo-placeholder {
+      font-size: 8pt;
+      line-height: 1.3;
+      color: #444444;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .photo-frame.has-photo .photo-placeholder {
+      display: none;
+    }
+
+    .photo-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+    }
+
+    .mini-btn {
+      background: #ffffff;
+      border: 1px solid #000000;
+      color: #000000;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 2px;
+      cursor: pointer;
+      line-height: 1.1;
+    }
+
+    .mini-btn:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       6. RESUME SECTIONS, ENTRIES, BULLETS & INLINE ACTION BUTTONS
+       ========================================================================== */
+    .resume-section {
+      margin-top: var(--section-gap);
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.1em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #000000;
+      margin: 0;
+    }
+
+    .section-actions {
+      display: inline-flex;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .resume-section:hover .section-actions,
+    .resume-section:focus-within .section-actions {
+      opacity: 1;
+    }
+
+    .summary-text {
+      margin: 0;
+      text-align: left;
+    }
+
+    /* Experience & Education Entries */
+    .entry-item {
+      margin-top: var(--entry-gap);
+      position: relative;
+      padding-right: 4px;
+    }
+
+    .entry-item:first-of-type {
+      margin-top: 2px;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .entry-role {
+      font-weight: 700;
+      font-size: 1.03em;
+      color: #000000;
+    }
+
+    .entry-date {
+      font-weight: 600;
+      font-size: 0.94em;
+      color: #111111;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-style: italic;
+      font-size: 0.95em;
+      color: #222222;
+      margin-top: 1px;
+    }
+
+    .entry-controls {
+      position: absolute;
+      top: 0;
+      right: -24px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .entry-item:hover .entry-controls,
+    .entry-item:focus-within .entry-controls {
+      opacity: 1;
+    }
+
+    /* Bullet Lists with Hover + / × Controls */
+    .bullet-list {
+      margin: 4px 0 0 0;
+      padding-left: 16px;
+      list-style-type: disc;
+    }
+
+    .bullet-item {
+      position: relative;
+      margin-bottom: 2.5px;
+      padding-right: 36px;
+    }
+
+    .bullet-text {
+      display: inline-block;
+      width: 100%;
+    }
+
+    .bullet-controls {
+      position: absolute;
+      right: 0;
+      top: 0;
+      display: inline-flex;
+      gap: 2px;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+    }
+
+    .bullet-item:hover .bullet-controls,
+    .bullet-item:focus-within .bullet-controls {
+      opacity: 1;
+    }
+
+    /* Compact Key-Value Rows for Honors, Certifications & Skills */
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kv-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      position: relative;
+      padding-right: 36px;
+    }
+
+    .kv-row.hidden-field {
+      display: none !important;
+    }
+
+    .kv-label {
+      font-weight: 700;
+      color: #000000;
+      min-width: 155px;
+      flex-shrink: 0;
+    }
+
+    .kv-value {
+      flex: 1;
+      color: #111111;
+    }
+
+    .kv-row:hover .bullet-controls,
+    .kv-row:focus-within .bullet-controls {
+      opacity: 1;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.92em;
+      background: #f4f4f4;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    /* ==========================================================================
+       6B. CERTIFICATES & CREDENTIALS APPENDIX (AFTER CV)
+       ========================================================================== */
+    .certificates-sheet {
+      width: 210mm;
+      margin-top: 22px;
+      background-color: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: var(--active-font);
+      font-size: var(--base-font-size);
+      line-height: var(--line-height);
+      padding: 13mm 16mm 14mm 16mm;
+      border: 1px solid #000000;
+      position: relative;
+    }
+
+    @media screen and (max-width: 840px) {
+      .certificates-sheet {
+        width: 100%;
+        padding: 18px 16px;
+      }
+    }
+
+    .certificates-sheet.excluded-from-print {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    .cert-toolbar-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background-color: #f7f7f7;
+      border: 1px solid #bdbdbd;
+      border-radius: 3px;
+    }
+
+    .cert-dropzone {
+      border: 1.5px dashed #111111;
+      background-color: #fafafa;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: #222222;
+      margin-bottom: 14px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background-color 0.12s ease;
+    }
+
+    .cert-dropzone:hover,
+    .cert-dropzone.drag-over {
+      background-color: #eeeeee;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .cert-grid.layout-single {
+      grid-template-columns: 1fr;
+    }
+
+    @media screen and (max-width: 640px) {
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cert-card {
+      border: 1px solid #111111;
+      background-color: #ffffff;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cert-card.is-empty {
+      border-style: dashed;
+      border-color: #777777;
+      background-color: #fcfcfc;
+    }
+
+    .cert-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .cert-card-titles {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cert-title {
+      font-weight: 700;
+      font-size: 0.98em;
+      color: #000000;
+      margin: 0;
+    }
+
+    .cert-issuer {
+      font-size: 0.86em;
+      font-style: italic;
+      color: #333333;
+      margin-top: 1px;
+    }
+
+    .cert-card-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .cert-image-box {
+      width: 100%;
+      min-height: 170px;
+      max-height: 250px;
+      border: 1px solid #d4d4d4;
+      background-color: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cert-grid.layout-single .cert-image-box {
+      min-height: 260px;
+      max-height: 440px;
+    }
+
+    .cert-image-box img {
+      max-width: 100%;
+      max-height: 246px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .cert-grid.layout-single .cert-image-box img {
+      max-height: 434px;
+    }
+
+    .cert-card:not(.is-empty) .cert-image-box img {
+      display: block;
+    }
+
+    .cert-card:not(.is-empty) .cert-empty-prompt {
+      display: none;
+    }
+
+    .cert-empty-prompt {
+      text-align: center;
+      padding: 16px;
+      font-size: 11.5px;
+      color: #444444;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       7. PRINT & PDF EXPORT STYLES (CRISP A4, ZERO UI CHROME)
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+
+      .toolbar,
+      .toast,
+      .modal-backdrop,
+      .photo-controls,
+      .section-actions,
+      .entry-controls,
+      .bullet-controls,
+      .cert-toolbar-bar,
+      .cert-dropzone,
+      .cert-card-actions,
+      .no-print {
+        display: none !important;
+      }
+
+      .workspace {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+
+      .resume-sheet {
+        width: 100% !important;
+        min-height: auto !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .certificates-sheet {
+        width: 100% !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 14mm 0 0 0 !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+      }
+
+      .certificates-sheet.page-break-before {
+        margin-top: 0 !important;
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .certificates-sheet.excluded-from-print,
+      .cert-card.is-empty {
+        display: none !important;
+      }
+
+      .cert-image-box {
+        border: none !important;
+        background: #ffffff !important;
+        max-height: none !important;
+      }
+
+      .cert-image-box img {
+        max-height: 112mm !important;
+      }
+
+      .cert-grid.layout-single .cert-image-box img {
+        max-height: 195mm !important;
+      }
+
+      [contenteditable="true"],
+      [contenteditable="true"]:hover,
+      [contenteditable="true"]:focus {
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: none !important;
+      }
+
+      .bullet-item,
+      .kv-row {
+        padding-right: 0 !important;
+      }
+
+      /* If no photo is uploaded, hide placeholder text in print so frame stays clean */
+      .photo-frame:not(.has-photo) .photo-placeholder {
+        display: none !important;
+      }
+
+      .photo-frame {
+        background-color: #ffffff !important;
+      }
+
+      code {
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .entry-item,
+      .resume-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden File Input for Photo Upload -->
+  <input type="file" id="photoInput" accept="image/*" style="display: none;" />
+  <!-- Hidden File Input for Certificate Files (Images or PDFs — Multiple or Single Slot) -->
+  <input type="file" id="certMultiInput" accept="image/*,application/pdf,.pdf" multiple style="display: none;" />
+  <input type="file" id="certSingleInput" accept="image/*,application/pdf,.pdf" style="display: none;" />
+
+  <!-- ========================================================================
+       TOP INTERACTIVE CONTROL TOOLBAR
+       ======================================================================== -->
+  <header class="toolbar no-print" role="region" aria-label="Resume Editor Controls">
+    <div class="toolbar-group">
+      <span class="toolbar-brand">Resume Studio</span>
+
+      <button type="button" class="btn btn-primary" id="exportPdfBtn" title="Opens print dialog — choose 'Save as PDF' for vector-sharp text and certificates">
+        Export to PDF
+      </button>
+
+      <button type="button" class="btn" id="uploadPhotoBtn">
+        Upload Photo
+      </button>
+
+      <button type="button" class="btn" id="addCertToolbarBtn">
+        + Certificate Images
+      </button>
+
+      <button type="button" class="btn" id="removePhotoBtn" style="display: none;">
+        Remove Photo
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <div class="control-pill">
+        <label for="fontSelect">Font:</label>
+        <select id="fontSelect">
+          <option value="sans" selected>Sans-Serif (Inter/Arial)</option>
+          <option value="serif">Executive Serif (Georgia)</option>
+        </select>
+      </div>
+
+      <div class="control-pill">
+        <label for="sizeSlider">Size:</label>
+        <input type="range" id="sizeSlider" min="8.5" max="11" step="0.1" value="9.8" />
+        <span id="sizeReadout">9.8pt</span>
+      </div>
+
+      <div class="control-pill">
+        <label for="densitySelect">Spacing:</label>
+        <select id="densitySelect">
+          <option value="compact">Compact (1-Page)</option>
+          <option value="balanced" selected>Balanced</option>
+          <option value="spacious">Spacious</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <div class="control-pill" title="Toggle visibility of optional fields">
+        <label><input type="checkbox" class="field-toggle" data-target="field-email" checked /> Email</label>
+        <label><input type="checkbox" class="field-toggle" data-target="field-phone" checked /> Phone</label>
+        <label><input type="checkbox" class="field-toggle" data-target="field-linkedin" checked /> LinkedIn</label>
+        <label><input type="checkbox" class="field-toggle" data-target="field-github" checked /> GitHub</label>
+        <label><input type="checkbox" class="field-toggle" data-target="field-languages" checked /> Languages</label>
+      </div>
+
+      <button type="button" class="btn" id="addSectionBtn">+ Section</button>
+      <button type="button" class="btn" id="resetBtn">Reset</button>
+      <span class="save-status" id="saveStatus">Auto-saved</span>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       EDITABLE A4 RESUME PAPER + CERTIFICATES APPENDIX
+       ======================================================================== -->
+  <main class="workspace">
+    <article class="resume-sheet" id="resumeSheet" aria-label="Editable Resume Document">
+
+      <!-- HEADER WITH CLICKABLE PHOTO FRAME -->
+      <header class="resume-header">
+        <div class="header-main">
+          <h1 class="candidate-name" contenteditable="true">Mengchou (Matthews) Chey</h1>
+          <div class="candidate-headline" contenteditable="true">Executive Talent Researcher &amp; Information Technology Lecturer</div>
+
+          <div class="contact-grid">
+            <div class="contact-row">
+              <span class="contact-item" contenteditable="true">Tokyo, Japan / Phnom Penh, Cambodia</span>
+              <span class="contact-item field-email"><span class="contact-sep">|</span> <span contenteditable="true">[Email Address]</span></span>
+              <span class="contact-item field-phone"><span class="contact-sep">|</span> <span contenteditable="true">[Phone Number]</span></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-item field-linkedin"><span contenteditable="true">[LinkedIn URL]</span></span>
+              <span class="contact-item field-github"><span class="contact-sep">|</span> <span contenteditable="true">[GitHub / Portfolio]</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo Frame -->
+        <div class="photo-wrapper">
+          <div class="photo-frame" id="photoFrame" title="Click to upload or replace photo">
+            <img id="photoPreview" alt="Candidate Portrait" />
+            <div class="photo-placeholder">
+              <strong>Photo</strong>
+              <span>Click to Upload<br>(35 × 45 mm)</span>
+            </div>
+          </div>
+          <div class="photo-controls no-print" id="photoPositionControls" style="display: none;">
+            <button type="button" class="mini-btn" id="posUpBtn" title="Move photo focus up">↑</button>
+            <button type="button" class="mini-btn" id="posDownBtn" title="Move photo focus down">↓</button>
+            <button type="button" class="mini-btn" id="zoomToggleBtn" title="Toggle grayscale / color">B&amp;W</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- SUMMARY / PROFILE -->
+      <section class="resume-section" data-section-id="summary">
+        <div class="section-header">
+          <h2 class="section-title" contenteditable="true">Profile Summary</h2>
+          <div class="section-actions no-print">
+            <button type="button" class="mini-btn" onclick="removeSection(this)" title="Remove section">× Section</button>
+          </div>
+        </div>
+        <p class="summary-text" contenteditable="true">
+          Technical talent researcher and university IT lecturer bridging deep software engineering expertise with executive recruitment in Japan&#39;s Enterprise Software, FinTech, and IT Infrastructure sectors. Bachelor of Computer Science graduate (4.0 GPA) and WorldSkills ASEAN Manila 2025 National Competitor in Web Technologies.
+        </p>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="resume-section" data-section-id="experience">
+        <div class="section-header">
+          <h2 class="section-title" contenteditable="true">Experience</h2>
+          <div class="section-actions no-print">
+            <button type="button" class="mini-btn" onclick="addExperienceEntry(this)">+ Role</button>
+          </div>
+        </div>
+
+        <!-- Role 1 -->
+        <div class="entry-item">
+          <div class="entry-controls no-print">
+            <button type="button" class="mini-btn" onclick="removeEntry(this)" title="Remove this role">×</button>
+          </div>
+          <div class="entry-top">
+            <span class="entry-role" contenteditable="true">Researcher (Part-time) — KeyTalent Inc.</span>
+            <span class="entry-date" contenteditable="true">Jan 2026 – Present</span>
+          </div>
+          <div class="entry-meta">
+            <span contenteditable="true">Executive Talent Research (Enterprise IT)</span>
+            <span contenteditable="true">Minato, Tokyo, Japan (Remote)</span>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Conduct executive talent research focused on Japan&#39;s enterprise IT sector, including ERP, Cloud, and FinTech markets.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Build comprehensive talent maps to identify and engage high-potential senior professionals for leadership and specialized engineering roles.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Leverage technical software development background to evaluate candidate architectures and engineering depth beyond standard resumes.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="entry-item">
+          <div class="entry-controls no-print">
+            <button type="button" class="mini-btn" onclick="removeEntry(this)" title="Remove this role">×</button>
+          </div>
+          <div class="entry-top">
+            <span class="entry-role" contenteditable="true">Information Technology Lecturer — National Polytechnic Institute of Cambodia (NPIC)</span>
+            <span class="entry-date" contenteditable="true">Jan 2026 – Present</span>
+          </div>
+          <div class="entry-meta">
+            <span contenteditable="true">Information System Department</span>
+            <span contenteditable="true">Phnom Penh, Cambodia (Hybrid)</span>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Teach Web Application Development, Database Management, and Version Control (Git) to undergraduate students in the Information System Department.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Design course curricula, lecture materials, practical assessments, and bilingual (English/Khmer) examination papers.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Architect and build internal institutional software systems, including a student enrollment reporting dashboard (Laravel + Vue 3) and a Telegram-based POS system.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Mentor national student competitors representing Cambodia at the Cambodia National Skills Competition and WorldSkills ASEAN.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="entry-item">
+          <div class="entry-controls no-print">
+            <button type="button" class="mini-btn" onclick="removeEntry(this)" title="Remove this role">×</button>
+          </div>
+          <div class="entry-top">
+            <span class="entry-role" contenteditable="true">Software Development Intern — Cambodia Linguistics Organization</span>
+            <span class="entry-date" contenteditable="true">Jun 2026 – Aug 2026</span>
+          </div>
+          <div class="entry-meta">
+            <span contenteditable="true">Portable Digital Library on Raspberry Pi</span>
+            <span contenteditable="true">Phnom Penh, Cambodia (Hybrid)</span>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Engineered a portable digital library system running on Raspberry Pi to deliver offline access to educational reading materials in low-connectivity regions.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Configured the embedded Linux/Raspberry Pi hardware environment and developed the full-stack web application serving localized library content.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Role 4 -->
+        <div class="entry-item">
+          <div class="entry-controls no-print">
+            <button type="button" class="mini-btn" onclick="removeEntry(this)" title="Remove this role">×</button>
+          </div>
+          <div class="entry-top">
+            <span class="entry-role" contenteditable="true">UI Redesign Intern (Android) — SIL Global (Keyman Internship)</span>
+            <span class="entry-date" contenteditable="true">Feb 2026 – Apr 2026</span>
+          </div>
+          <div class="entry-meta">
+            <span contenteditable="true">Open-Source Multi-Language Keyboard Application</span>
+            <span contenteditable="true">Phnom Penh, Cambodia (Hybrid)</span>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Contributed to the UI redesign of Keyman, an open-source multi-language keyboard application, focusing on Android&#39;s navigation and rendering layers.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Resolved a navigation drawer scroll-position bug and implemented dark mode support for in-app banners.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Fixed keyboard rendering overlap behind the Android navigation bar by implementing <code>setupEdgeToEdge()</code> in <code>BaseActivity</code>.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="resume-section" data-section-id="education">
+        <div class="section-header">
+          <h2 class="section-title" contenteditable="true">Education</h2>
+          <div class="section-actions no-print">
+            <button type="button" class="mini-btn" onclick="addEducationEntry(this)">+ Education</button>
+          </div>
+        </div>
+
+        <!-- Education 1 -->
+        <div class="entry-item">
+          <div class="entry-controls no-print">
+            <button type="button" class="mini-btn" onclick="removeEntry(this)" title="Remove education">×</button>
+          </div>
+          <div class="entry-top">
+            <span class="entry-role" contenteditable="true">Bachelor of Computer Science, Computer Programming</span>
+            <span class="entry-date" contenteditable="true">Feb 2022 – Dec 2025</span>
+          </div>
+          <div class="entry-meta">
+            <span contenteditable="true">National Polytechnic Institute of Cambodia (NPIC) — GPA: 4.0 / 4.0</span>
+            <span contenteditable="true">Phnom Penh, Cambodia</span>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Represented Cambodia at the 14th WorldSkills ASEAN Competition (Manila 2025) in Web Technologies; completed collaborative software development projects and technical workshops.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Education 2 -->
+        <div class="entry-item">
+          <div class="entry-controls no-print">
+            <button type="button" class="mini-btn" onclick="removeEntry(this)" title="Remove education">×</button>
+          </div>
+          <div class="entry-top">
+            <span class="entry-role" contenteditable="true">2026 KOREATECH Summer Program (Robotics, Automation &amp; Cultural Exchange)</span>
+            <span class="entry-date" contenteditable="true">Jul 2026 – Aug 2026</span>
+          </div>
+          <div class="entry-meta">
+            <span contenteditable="true">Korea University of Technology and Education (KOREATECH) — Grade: 4.0 / 4.0</span>
+            <span contenteditable="true">Cheonan, South Korea</span>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Applied Python programming for industrial robot control, gained hands-on experience with Programmable Logic Controllers (PLCs), and explored practical AR/VR applications.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- HONORS & AWARDS -->
+      <section class="resume-section" data-section-id="honors">
+        <div class="section-header">
+          <h2 class="section-title" contenteditable="true">Honors &amp; Awards</h2>
+          <div class="section-actions no-print">
+            <button type="button" class="mini-btn" onclick="addBulletToSection(this)">+ Item</button>
+            <button type="button" class="mini-btn" onclick="removeSection(this)">× Section</button>
+          </div>
+        </div>
+        <ul class="bullet-list">
+          <li class="bullet-item">
+            <span class="bullet-text" contenteditable="true"><strong>National Competitor – Web Technologies</strong> | 14th WorldSkills ASEAN Competition (WorldSkills Philippines / TESDA) — Aug 2025</span>
+            <span class="bullet-controls no-print">
+              <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add item below">+</button>
+              <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete item">×</button>
+            </span>
+          </li>
+          <li class="bullet-item">
+            <span class="bullet-text" contenteditable="true"><strong>Silver Medalist – Web Design</strong> | 9th Cambodia National Skills Competition (Ministry of Labour and Vocational Training, Cambodia) — Oct 2024</span>
+            <span class="bullet-controls no-print">
+              <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add item below">+</button>
+              <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete item">×</button>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- LICENSES & CERTIFICATIONS -->
+      <section class="resume-section" data-section-id="certifications">
+        <div class="section-header">
+          <h2 class="section-title" contenteditable="true">Licenses, Certifications &amp; Training</h2>
+          <div class="section-actions no-print">
+            <button type="button" class="mini-btn" onclick="addBulletToSection(this)">+ Item</button>
+            <button type="button" class="mini-btn" onclick="removeSection(this)">× Section</button>
+          </div>
+        </div>
+        <ul class="bullet-list">
+          <li class="bullet-item">
+            <span class="bullet-text" contenteditable="true"><strong>Artificial Intelligence Faculty Training</strong> (Teacher Capacity Enhancement Training for Vocational Colleges in Cambodia) | Guangxi Vocational &amp; Technical Institute of Industry — Issued May 30, 2026</span>
+            <span class="bullet-controls no-print">
+              <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add item below">+</button>
+              <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete item">×</button>
+            </span>
+          </li>
+          <li class="bullet-item">
+            <span class="bullet-text" contenteditable="true"><strong>IELTS Academic – Overall Band 7</strong> (Credential ID: 25KH508996CHEM001A) | IELTS Official — Issued Mar 2026 – Expires Mar 2028</span>
+            <span class="bullet-controls no-print">
+              <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add item below">+</button>
+              <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete item">×</button>
+            </span>
+          </li>
+          <li class="bullet-item">
+            <span class="bullet-text" contenteditable="true"><strong>Vocational Ability Development Strategy</strong> | Japan International Cooperation Agency (JICA) — Issued Feb 2026</span>
+            <span class="bullet-controls no-print">
+              <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add item below">+</button>
+              <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete item">×</button>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SKILLS & LANGUAGES -->
+      <section class="resume-section" data-section-id="skills">
+        <div class="section-header">
+          <h2 class="section-title" contenteditable="true">Skills &amp; Languages</h2>
+          <div class="section-actions no-print">
+            <button type="button" class="mini-btn" onclick="addKvRow(this)">+ Skill Row</button>
+          </div>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-label" contenteditable="true">Technical &amp; Engineering:</span>
+            <span class="kv-value" contenteditable="true">Web Application Development, Laravel, Vue 3, PHP, Python, JavaScript, HTML/CSS, Android UI (Java/Kotlin), Git, Database Management, Raspberry Pi, PLC &amp; Robotics Basics</span>
+            <span class="bullet-controls no-print">
+              <button type="button" class="mini-btn" onclick="addKvRowAfter(this)" title="Add row below">+</button>
+              <button type="button" class="mini-btn" onclick="removeKvRow(this)" title="Remove row">×</button>
+            </span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-label" contenteditable="true">Talent &amp; Leadership:</span>
+            <span class="kv-value" contenteditable="true">Executive Talent Research, Talent Mapping, IT Recruitment, Candidate Technical Assessment, Curriculum Design, Technical Mentorship</span>
+            <span class="bullet-controls no-print">
+              <button type="button" class="mini-btn" onclick="addKvRowAfter(this)" title="Add row below">+</button>
+              <button type="button" class="mini-btn" onclick="removeKvRow(this)" title="Remove row">×</button>
+            </span>
+          </div>
+          <div class="kv-row field-languages">
+            <span class="kv-label" contenteditable="true">Languages:</span>
+            <span class="kv-value" contenteditable="true">Khmer (Native) | English (IELTS Band 7.0) | Japanese (Editable) | Korean (Editable)</span>
+            <span class="bullet-controls no-print">
+              <button type="button" class="mini-btn" onclick="addKvRowAfter(this)" title="Add row below">+</button>
+              <button type="button" class="mini-btn" onclick="removeKvRow(this)" title="Remove row">×</button>
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- ======================================================================
+         CERTIFICATES & CREDENTIALS APPENDIX (AFTER MAIN CV)
+         ====================================================================== -->
+    <section class="certificates-sheet page-break-before" id="certificatesSheet" aria-label="Certificates and Credentials Appendix">
+      <div class="section-header">
+        <h2 class="section-title" contenteditable="true">Appendix: Certificates &amp; Credentials — Mengchou (Matthews) Chey</h2>
+      </div>
+
+      <!-- Appendix Controls (Hidden on Print / PDF) -->
+      <div class="cert-toolbar-bar no-print">
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-primary" id="uploadCertsBtn">+ Upload Certificate Images</button>
+          <button type="button" class="btn" id="addEmptyCertSlotBtn">+ Empty Slot</button>
+        </div>
+
+        <div class="toolbar-group">
+          <div class="control-pill">
+            <label for="certLayoutSelect">Grid:</label>
+            <select id="certLayoutSelect">
+              <option value="grid" selected>2 per row (Side-by-Side)</option>
+              <option value="single">1 per row (Full Width)</option>
+            </select>
+          </div>
+
+          <div class="control-pill">
+            <label><input type="checkbox" id="certPageBreakToggle" checked /> Start on New Page</label>
+          </div>
+
+          <div class="control-pill">
+            <label><input type="checkbox" id="certIncludePrintToggle" checked /> Include in PDF</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drag & Drop Zone (Hidden on Print / PDF) -->
+      <div class="cert-dropzone no-print" id="certDropzone" role="button" tabindex="0">
+        <strong>Drag &amp; drop certificate images or PDFs here</strong> or click to select multiple files (PDF, PNG, JPG, WEBP).<br />
+        <span style="font-size: 11px; color: #555555;">PDF files are automatically converted to high-resolution certificate images. Empty slots are hidden when exporting to PDF.</span>
+      </div>
+
+      <!-- Pre-populated Slots Matching LinkedIn & Uploaded Certificates -->
+      <div class="cert-grid" id="certGrid">
+        <!-- Pre-seeded Slot 1: Artificial Intelligence Faculty Training (CHEY MENGCHOU.pdf) -->
+        <div class="cert-card is-empty" data-rotation="0" data-grayscale="false">
+          <div class="cert-card-header">
+            <div class="cert-card-titles">
+              <div class="cert-title" contenteditable="true">Artificial Intelligence Faculty Training</div>
+              <div class="cert-issuer" contenteditable="true">Guangxi Vocational &amp; Technical Institute of Industry • Issued May 30, 2026</div>
+            </div>
+            <div class="cert-card-actions no-print">
+              <button type="button" class="mini-btn" onclick="triggerSlotUpload(this)" title="Upload or replace image/PDF">Upload</button>
+              <button type="button" class="mini-btn" onclick="rotateCertCard(this)" title="Rotate 90°">↻</button>
+              <button type="button" class="mini-btn" onclick="toggleCertGrayscale(this)" title="Toggle B&W / Color">B&amp;W</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, -1)" title="Move earlier">↑</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, 1)" title="Move later">↓</button>
+              <button type="button" class="mini-btn" onclick="removeCertCard(this)" title="Delete certificate">×</button>
+            </div>
+          </div>
+          <div class="cert-image-box" onclick="triggerSlotUpload(this)">
+            <img alt="Certificate Preview" />
+            <div class="cert-empty-prompt">
+              <strong>+ Click to Upload Image or PDF</strong><br />
+              <span>(Drop CHEY MENGCHOU.pdf here • Hidden in PDF if left empty)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-seeded Slot 2 -->
+        <div class="cert-card is-empty" data-rotation="0" data-grayscale="false">
+          <div class="cert-card-header">
+            <div class="cert-card-titles">
+              <div class="cert-title" contenteditable="true">IELTS Academic – Overall Band 7</div>
+              <div class="cert-issuer" contenteditable="true">IELTS Official • Issued Mar 2026 (ID: 25KH508996CHEM001A)</div>
+            </div>
+            <div class="cert-card-actions no-print">
+              <button type="button" class="mini-btn" onclick="triggerSlotUpload(this)" title="Upload or replace image/PDF">Upload</button>
+              <button type="button" class="mini-btn" onclick="rotateCertCard(this)" title="Rotate 90°">↻</button>
+              <button type="button" class="mini-btn" onclick="toggleCertGrayscale(this)" title="Toggle B&W / Color">B&amp;W</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, -1)" title="Move earlier">↑</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, 1)" title="Move later">↓</button>
+              <button type="button" class="mini-btn" onclick="removeCertCard(this)" title="Delete certificate">×</button>
+            </div>
+          </div>
+          <div class="cert-image-box" onclick="triggerSlotUpload(this)">
+            <img alt="Certificate Preview" />
+            <div class="cert-empty-prompt">
+              <strong>+ Click to Upload Image or PDF</strong><br />
+              <span>(Hidden in PDF if left empty)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-seeded Slot 3 -->
+        <div class="cert-card is-empty" data-rotation="0" data-grayscale="false">
+          <div class="cert-card-header">
+            <div class="cert-card-titles">
+              <div class="cert-title" contenteditable="true">Vocational Ability Development Strategy</div>
+              <div class="cert-issuer" contenteditable="true">Japan International Cooperation Agency (JICA) • Issued Feb 2026</div>
+            </div>
+            <div class="cert-card-actions no-print">
+              <button type="button" class="mini-btn" onclick="triggerSlotUpload(this)" title="Upload or replace image/PDF">Upload</button>
+              <button type="button" class="mini-btn" onclick="rotateCertCard(this)" title="Rotate 90°">↻</button>
+              <button type="button" class="mini-btn" onclick="toggleCertGrayscale(this)" title="Toggle B&W / Color">B&amp;W</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, -1)" title="Move earlier">↑</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, 1)" title="Move later">↓</button>
+              <button type="button" class="mini-btn" onclick="removeCertCard(this)" title="Delete certificate">×</button>
+            </div>
+          </div>
+          <div class="cert-image-box" onclick="triggerSlotUpload(this)">
+            <img alt="Certificate Preview" />
+            <div class="cert-empty-prompt">
+              <strong>+ Click to Upload Image or PDF</strong><br />
+              <span>(Hidden in PDF if left empty)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-seeded Slot 4 -->
+        <div class="cert-card is-empty" data-rotation="0" data-grayscale="false">
+          <div class="cert-card-header">
+            <div class="cert-card-titles">
+              <div class="cert-title" contenteditable="true">National Competitor – Web Technologies (14th WorldSkills ASEAN)</div>
+              <div class="cert-issuer" contenteditable="true">WorldSkills Philippines / TESDA • Manila, Aug 2025</div>
+            </div>
+            <div class="cert-card-actions no-print">
+              <button type="button" class="mini-btn" onclick="triggerSlotUpload(this)" title="Upload or replace image/PDF">Upload</button>
+              <button type="button" class="mini-btn" onclick="rotateCertCard(this)" title="Rotate 90°">↻</button>
+              <button type="button" class="mini-btn" onclick="toggleCertGrayscale(this)" title="Toggle B&W / Color">B&amp;W</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, -1)" title="Move earlier">↑</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, 1)" title="Move later">↓</button>
+              <button type="button" class="mini-btn" onclick="removeCertCard(this)" title="Delete certificate">×</button>
+            </div>
+          </div>
+          <div class="cert-image-box" onclick="triggerSlotUpload(this)">
+            <img alt="Certificate Preview" />
+            <div class="cert-empty-prompt">
+              <strong>+ Click to Upload Image or PDF</strong><br />
+              <span>(Hidden in PDF if left empty)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-seeded Slot 5 -->
+        <div class="cert-card is-empty" data-rotation="0" data-grayscale="false">
+          <div class="cert-card-header">
+            <div class="cert-card-titles">
+              <div class="cert-title" contenteditable="true">Silver Medalist – Web Design (9th Cambodia National Skills)</div>
+              <div class="cert-issuer" contenteditable="true">Ministry of Labour and Vocational Training (Cambodia) • Oct 2024</div>
+            </div>
+            <div class="cert-card-actions no-print">
+              <button type="button" class="mini-btn" onclick="triggerSlotUpload(this)" title="Upload or replace image/PDF">Upload</button>
+              <button type="button" class="mini-btn" onclick="rotateCertCard(this)" title="Rotate 90°">↻</button>
+              <button type="button" class="mini-btn" onclick="toggleCertGrayscale(this)" title="Toggle B&W / Color">B&amp;W</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, -1)" title="Move earlier">↑</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, 1)" title="Move later">↓</button>
+              <button type="button" class="mini-btn" onclick="removeCertCard(this)" title="Delete certificate">×</button>
+            </div>
+          </div>
+          <div class="cert-image-box" onclick="triggerSlotUpload(this)">
+            <img alt="Certificate Preview" />
+            <div class="cert-empty-prompt">
+              <strong>+ Click to Upload Image or PDF</strong><br />
+              <span>(Hidden in PDF if left empty)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div class="modal-backdrop no-print" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h3 id="resetModalTitle">Reset Resume to Default?</h3>
+      <p>This will clear your saved edits and restore the original LinkedIn profile template.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelResetBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmResetBtn">Reset Resume</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE LOGIC (EDITING, PHOTO UPLOAD, STORAGE, PRINT/PDF EXPORT)
+       ======================================================================== -->
+  <script>
+    (function () {
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
+
+      const STORAGE_KEY_HTML = "mengchou_resume_html_v2";
+      const STORAGE_KEY_PREFS = "mengchou_resume_prefs_v2";
+      const STORAGE_KEY_PHOTO = "mengchou_resume_photo_v1";
+      const STORAGE_KEY_CERTS = "mengchou_resume_certs_v2";
+
+      const resumeSheet = document.getElementById("resumeSheet");
+      const defaultHTML = resumeSheet.innerHTML;
+
+      const certificatesSheet = document.getElementById("certificatesSheet");
+      const certGrid = document.getElementById("certGrid");
+      const defaultCertGridHTML = certGrid.innerHTML;
+      const certMultiInput = document.getElementById("certMultiInput");
+      const certSingleInput = document.getElementById("certSingleInput");
+      const addCertToolbarBtn = document.getElementById("addCertToolbarBtn");
+      const uploadCertsBtn = document.getElementById("uploadCertsBtn");
+      const addEmptyCertSlotBtn = document.getElementById("addEmptyCertSlotBtn");
+      const certDropzone = document.getElementById("certDropzone");
+      const certLayoutSelect = document.getElementById("certLayoutSelect");
+      const certPageBreakToggle = document.getElementById("certPageBreakToggle");
+      const certIncludePrintToggle = document.getElementById("certIncludePrintToggle");
+
+      let activeCertCardForUpload = null;
+
+      const photoInput = document.getElementById("photoInput");
+      const photoFrame = document.getElementById("photoFrame");
+      const photoPreview = document.getElementById("photoPreview");
+      const uploadPhotoBtn = document.getElementById("uploadPhotoBtn");
+      const removePhotoBtn = document.getElementById("removePhotoBtn");
+      const photoPositionControls = document.getElementById("photoPositionControls");
+      const posUpBtn = document.getElementById("posUpBtn");
+      const posDownBtn = document.getElementById("posDownBtn");
+      const zoomToggleBtn = document.getElementById("zoomToggleBtn");
+
+      const exportPdfBtn = document.getElementById("exportPdfBtn");
+      const fontSelect = document.getElementById("fontSelect");
+      const sizeSlider = document.getElementById("sizeSlider");
+      const sizeReadout = document.getElementById("sizeReadout");
+      const densitySelect = document.getElementById("densitySelect");
+      const addSectionBtn = document.getElementById("addSectionBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const resetModal = document.getElementById("resetModal");
+      const cancelResetBtn = document.getElementById("cancelResetBtn");
+      const confirmResetBtn = document.getElementById("confirmResetBtn");
+      const saveStatus = document.getElementById("saveStatus");
+      const toastEl = document.getElementById("toast");
+
+      let photoPosY = 20;
+      let photoGrayscale = false;
+      let toastTimer = null;
+      let saveTimer = null;
+
+      function showToast(message, duration = 3500) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, duration);
+      }
+
+      /* ----------------------------------------------------------------------
+         1. AUTO-SAVE & RESTORE STATE
+         ---------------------------------------------------------------------- */
+      function scheduleSave() {
+        saveStatus.textContent = "Saving...";
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(STORAGE_KEY_HTML, resumeSheet.innerHTML);
+            const prefs = {
+              font: fontSelect.value,
+              size: sizeSlider.value,
+              density: densitySelect.value,
+              photoPosY,
+              photoGrayscale,
+              certLayout: certLayoutSelect.value,
+              certPageBreak: certPageBreakToggle.checked,
+              certIncludePrint: certIncludePrintToggle.checked,
+              toggles: Array.from(document.querySelectorAll(".field-toggle")).reduce((acc, cb) => {
+                acc[cb.dataset.target] = cb.checked;
+                return acc;
+              }, {})
+            };
+            localStorage.setItem(STORAGE_KEY_PREFS, JSON.stringify(prefs));
+            try {
+              localStorage.setItem(STORAGE_KEY_CERTS, certGrid.innerHTML);
+            } catch (certErr) {
+              // If large certificate images exceed 5MB localStorage quota, keep CV text saved safely
+              saveStatus.textContent = "CV saved (large images in session)";
+              return;
+            }
+            saveStatus.textContent = "Auto-saved";
+          } catch (e) {
+            saveStatus.textContent = "Local storage full";
+          }
+        }, 300);
+      }
+
+      function applyCertificatePreferences() {
+        certGrid.classList.toggle("layout-single", certLayoutSelect.value === "single");
+        certificatesSheet.classList.toggle("page-break-before", certPageBreakToggle.checked);
+        certificatesSheet.classList.toggle("excluded-from-print", !certIncludePrintToggle.checked);
+      }
+
+      function applyTypographyAndSpacing() {
+        const root = document.documentElement;
+        root.style.setProperty(
+          "--active-font",
+          fontSelect.value === "serif" ? "var(--font-serif)" : "var(--font-sans)"
+        );
+        root.style.setProperty("--base-font-size", sizeSlider.value + "pt");
+        sizeReadout.textContent = sizeSlider.value + "pt";
+
+        const density = densitySelect.value;
+        if (density === "compact") {
+          root.style.setProperty("--section-gap", "9px");
+          root.style.setProperty("--entry-gap", "6px");
+          root.style.setProperty("--line-height", "1.32");
+        } else if (density === "spacious") {
+          root.style.setProperty("--section-gap", "18px");
+          root.style.setProperty("--entry-gap", "12px");
+          root.style.setProperty("--line-height", "1.48");
+        } else {
+          root.style.setProperty("--section-gap", "13px");
+          root.style.setProperty("--entry-gap", "9px");
+          root.style.setProperty("--line-height", "1.4");
+        }
+      }
+
+      function applyFieldToggles() {
+        document.querySelectorAll(".field-toggle").forEach((cb) => {
+          const targetClass = cb.dataset.target;
+          document.querySelectorAll("." + targetClass).forEach((el) => {
+            el.classList.toggle("hidden-field", !cb.checked);
+          });
+        });
+      }
+
+      function bindPhotoElements() {
+        const frame = document.getElementById("photoFrame");
+        const preview = document.getElementById("photoPreview");
+        const posControls = document.getElementById("photoPositionControls");
+        const upBtn = document.getElementById("posUpBtn");
+        const downBtn = document.getElementById("posDownBtn");
+        const bwBtn = document.getElementById("zoomToggleBtn");
+
+        if (frame) {
+          frame.onclick = () => photoInput.click();
+        }
+        if (upBtn && preview) {
+          upBtn.onclick = (e) => {
+            e.stopPropagation();
+            photoPosY = Math.max(0, photoPosY - 8);
+            preview.style.objectPosition = `center ${photoPosY}%`;
+            scheduleSave();
+          };
+        }
+        if (downBtn && preview) {
+          downBtn.onclick = (e) => {
+            e.stopPropagation();
+            photoPosY = Math.min(100, photoPosY + 8);
+            preview.style.objectPosition = `center ${photoPosY}%`;
+            scheduleSave();
+          };
+        }
+        if (bwBtn && preview) {
+          bwBtn.onclick = (e) => {
+            e.stopPropagation();
+            photoGrayscale = !photoGrayscale;
+            preview.style.filter = photoGrayscale ? "grayscale(100%) contrast(1.08)" : "none";
+            bwBtn.textContent = photoGrayscale ? "Color" : "B&W";
+            scheduleSave();
+          };
+        }
+
+        const savedPhoto = localStorage.getItem(STORAGE_KEY_PHOTO);
+        if (savedPhoto && frame && preview) {
+          preview.src = savedPhoto;
+          preview.style.objectPosition = `center ${photoPosY}%`;
+          preview.style.filter = photoGrayscale ? "grayscale(100%) contrast(1.08)" : "none";
+          frame.classList.add("has-photo");
+          removePhotoBtn.style.display = "inline-flex";
+          if (posControls) posControls.style.display = "flex";
+          if (bwBtn) bwBtn.textContent = photoGrayscale ? "Color" : "B&W";
+        } else {
+          removePhotoBtn.style.display = "none";
+          if (posControls) posControls.style.display = "none";
+        }
+      }
+
+      function restoreFromStorage() {
+        try {
+          const savedPrefsRaw = localStorage.getItem(STORAGE_KEY_PREFS);
+          if (savedPrefsRaw) {
+            const prefs = JSON.parse(savedPrefsRaw);
+            if (prefs.font) fontSelect.value = prefs.font;
+            if (prefs.size) sizeSlider.value = prefs.size;
+            if (prefs.density) densitySelect.value = prefs.density;
+            if (typeof prefs.photoPosY === "number") photoPosY = prefs.photoPosY;
+            if (typeof prefs.photoGrayscale === "boolean") photoGrayscale = prefs.photoGrayscale;
+            if (prefs.certLayout) certLayoutSelect.value = prefs.certLayout;
+            if (typeof prefs.certPageBreak === "boolean") certPageBreakToggle.checked = prefs.certPageBreak;
+            if (typeof prefs.certIncludePrint === "boolean") certIncludePrintToggle.checked = prefs.certIncludePrint;
+            if (prefs.toggles) {
+              document.querySelectorAll(".field-toggle").forEach((cb) => {
+                if (Object.prototype.hasOwnProperty.call(prefs.toggles, cb.dataset.target)) {
+                  cb.checked = prefs.toggles[cb.dataset.target];
+                }
+              });
+            }
+          }
+
+          const savedHTML = localStorage.getItem(STORAGE_KEY_HTML);
+          if (savedHTML) {
+            resumeSheet.innerHTML = savedHTML;
+          }
+
+          const savedCerts = localStorage.getItem(STORAGE_KEY_CERTS);
+          if (savedCerts) {
+            certGrid.innerHTML = savedCerts;
+          }
+        } catch (e) {
+          // Fallback silently to defaults if storage is unavailable
+        }
+
+        applyTypographyAndSpacing();
+        applyFieldToggles();
+        applyCertificatePreferences();
+        bindPhotoElements();
+      }
+
+      /* ----------------------------------------------------------------------
+         2. PHOTO UPLOAD & MANAGEMENT
+         ---------------------------------------------------------------------- */
+      uploadPhotoBtn.addEventListener("click", () => photoInput.click());
+
+      photoInput.addEventListener("change", (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          try {
+            localStorage.setItem(STORAGE_KEY_PHOTO, dataUrl);
+          } catch (err) {
+            showToast("Photo loaded (large image will not persist across reloads).");
+          }
+          const frame = document.getElementById("photoFrame");
+          const preview = document.getElementById("photoPreview");
+          const posControls = document.getElementById("photoPositionControls");
+          if (frame && preview) {
+            preview.src = dataUrl;
+            frame.classList.add("has-photo");
+          }
+          if (posControls) posControls.style.display = "flex";
+          removePhotoBtn.style.display = "inline-flex";
+          scheduleSave();
+          showToast("Photo uploaded. Use ↑ / ↓ or B&W below the frame to adjust.");
+        };
+        reader.readAsDataURL(file);
+        photoInput.value = "";
+      });
+
+      removePhotoBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY_PHOTO);
+        const frame = document.getElementById("photoFrame");
+        const preview = document.getElementById("photoPreview");
+        const posControls = document.getElementById("photoPositionControls");
+        if (preview) preview.removeAttribute("src");
+        if (frame) frame.classList.remove("has-photo");
+        if (posControls) posControls.style.display = "none";
+        removePhotoBtn.style.display = "none";
+        scheduleSave();
+        showToast("Photo removed.");
+      });
+
+      /* ----------------------------------------------------------------------
+         3. TOOLBAR EVENT LISTENERS & EXPORT TO PDF
+         ---------------------------------------------------------------------- */
+      fontSelect.addEventListener("change", () => {
+        applyTypographyAndSpacing();
+        scheduleSave();
+      });
+
+      sizeSlider.addEventListener("input", () => {
+        applyTypographyAndSpacing();
+        scheduleSave();
+      });
+
+      densitySelect.addEventListener("change", () => {
+        applyTypographyAndSpacing();
+        scheduleSave();
+      });
+
+      document.querySelectorAll(".field-toggle").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          applyFieldToggles();
+          scheduleSave();
+        });
+      });
+
+      exportPdfBtn.addEventListener("click", () => {
+        showToast("Tip: Select 'Save as PDF' and uncheck 'Headers and footers' in the print window for a clean A4 PDF.", 4500);
+        setTimeout(() => {
+          window.print();
+        }, 250);
+      });
+
+      /* Add Custom Section */
+      addSectionBtn.addEventListener("click", () => {
+        const sec = document.createElement("section");
+        sec.className = "resume-section";
+        sec.innerHTML = `
+          <div class="section-header">
+            <h2 class="section-title" contenteditable="true">Projects &amp; Publications</h2>
+            <div class="section-actions no-print">
+              <button type="button" class="mini-btn" onclick="addBulletToSection(this)">+ Item</button>
+              <button type="button" class="mini-btn" onclick="removeSection(this)">× Section</button>
+            </div>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true"><strong>Project Title</strong> — Brief description of architecture, impact, and technologies used.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add item below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete item">×</button>
+              </span>
+            </li>
+          </ul>
+        `;
+        resumeSheet.appendChild(sec);
+        scheduleSave();
+        showToast("New section added at the bottom of the resume.");
+      });
+
+      /* Reset Modal Flow */
+      resetBtn.addEventListener("click", () => {
+        resetModal.classList.add("open");
+      });
+
+      cancelResetBtn.addEventListener("click", () => {
+        resetModal.classList.remove("open");
+      });
+
+      confirmResetBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY_HTML);
+        localStorage.removeItem(STORAGE_KEY_PREFS);
+        localStorage.removeItem(STORAGE_KEY_PHOTO);
+        localStorage.removeItem(STORAGE_KEY_CERTS);
+        photoPosY = 20;
+        photoGrayscale = false;
+        fontSelect.value = "sans";
+        sizeSlider.value = "9.8";
+        densitySelect.value = "balanced";
+        certLayoutSelect.value = "grid";
+        certPageBreakToggle.checked = true;
+        certIncludePrintToggle.checked = true;
+        document.querySelectorAll(".field-toggle").forEach((cb) => (cb.checked = true));
+        resumeSheet.innerHTML = defaultHTML;
+        certGrid.innerHTML = defaultCertGridHTML;
+        applyTypographyAndSpacing();
+        applyFieldToggles();
+        applyCertificatePreferences();
+        bindPhotoElements();
+        resetModal.classList.remove("open");
+        saveStatus.textContent = "Reset to default";
+        showToast("Resume and certificates restored to original LinkedIn data.");
+      });
+
+      /* Listen to inline text edits & clean pasted formatting */
+      resumeSheet.addEventListener("input", scheduleSave);
+      certificatesSheet.addEventListener("input", scheduleSave);
+
+      function handlePlainPaste(e) {
+        if (e.target && e.target.isContentEditable) {
+          e.preventDefault();
+          const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+          document.execCommand("insertText", false, text);
+        }
+      }
+
+      resumeSheet.addEventListener("paste", handlePlainPaste);
+      certificatesSheet.addEventListener("paste", handlePlainPaste);
+
+      /* ----------------------------------------------------------------------
+         3B. CERTIFICATES APPENDIX MANAGEMENT (UPLOAD, PDF RENDER, ROTATE, REORDER)
+         ---------------------------------------------------------------------- */
+      function createCertificateCard(titleText, issuerText, imageDataUrl) {
+        const card = document.createElement("div");
+        card.className = imageDataUrl ? "cert-card" : "cert-card is-empty";
+        card.dataset.rotation = "0";
+        card.dataset.grayscale = "false";
+        card.innerHTML = `
+          <div class="cert-card-header">
+            <div class="cert-card-titles">
+              <div class="cert-title" contenteditable="true">${titleText}</div>
+              <div class="cert-issuer" contenteditable="true">${issuerText}</div>
+            </div>
+            <div class="cert-card-actions no-print">
+              <button type="button" class="mini-btn" onclick="triggerSlotUpload(this)" title="Upload or replace image/PDF">${imageDataUrl ? "Replace" : "Upload"}</button>
+              <button type="button" class="mini-btn" onclick="rotateCertCard(this)" title="Rotate 90°">↻</button>
+              <button type="button" class="mini-btn" onclick="toggleCertGrayscale(this)" title="Toggle B&W / Color">B&amp;W</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, -1)" title="Move earlier">↑</button>
+              <button type="button" class="mini-btn" onclick="moveCertCard(this, 1)" title="Move later">↓</button>
+              <button type="button" class="mini-btn" onclick="removeCertCard(this)" title="Delete certificate">×</button>
+            </div>
+          </div>
+          <div class="cert-image-box" onclick="triggerSlotUpload(this)">
+            <img alt="Certificate Preview" ${imageDataUrl ? `src="${imageDataUrl}"` : ""} />
+            <div class="cert-empty-prompt">
+              <strong>+ Click to Upload Image or PDF</strong><br />
+              <span>(Hidden in PDF if left empty)</span>
+            </div>
+          </div>
+        `;
+        return card;
+      }
+
+      async function fileToCertificateDataUrl(file) {
+        const isPdf =
+          file.type === "application/pdf" ||
+          (file.name && file.name.toLowerCase().endsWith(".pdf"));
+
+        if (isPdf) {
+          if (!window.pdfjsLib) {
+            throw new Error("PDF renderer library is still loading. Please try again.");
+          }
+          const arrayBuffer = await file.arrayBuffer();
+          const pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const page = await pdfDoc.getPage(1);
+          const viewport = page.getViewport({ scale: 2.0 });
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          return canvas.toDataURL("image/png");
+        }
+
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target.result);
+          reader.onerror = () => reject(new Error("Could not read image file."));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function applyImageToCard(card, dataUrl, fileName) {
+        if (!card) return;
+        const img = card.querySelector("img");
+        const uploadBtn = card.querySelector(".cert-card-actions .mini-btn");
+        if (img) {
+          img.src = dataUrl;
+        }
+        card.classList.remove("is-empty");
+        if (uploadBtn) uploadBtn.textContent = "Replace";
+        const titleEl = card.querySelector(".cert-title");
+        if (titleEl && titleEl.textContent.trim() === "Certificate / Credential Title" && fileName) {
+          titleEl.textContent = fileName.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+        }
+      }
+
+      async function processMultipleCertificateFiles(fileList) {
+        const files = Array.from(fileList || []).filter((f) => {
+          const name = (f.name || "").toLowerCase();
+          return (
+            (f.type && (f.type.startsWith("image/") || f.type === "application/pdf")) ||
+            name.endsWith(".pdf")
+          );
+        });
+
+        if (!files.length) {
+          showToast("Please select valid image (PNG, JPG, WEBP) or PDF files.");
+          return;
+        }
+
+        showToast(`Processing ${files.length} certificate file${files.length > 1 ? "s" : ""}...`, 2000);
+        let loadedCount = 0;
+
+        for (const file of files) {
+          try {
+            const dataUrl = await fileToCertificateDataUrl(file);
+            const emptyCard = certGrid.querySelector(".cert-card.is-empty");
+            if (emptyCard) {
+              applyImageToCard(emptyCard, dataUrl, file.name);
+            } else {
+              const cleanName = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+              const newCard = createCertificateCard(cleanName, "Issuing Organization • Date", dataUrl);
+              certGrid.appendChild(newCard);
+            }
+            loadedCount++;
+          } catch (err) {
+            showToast(`Could not load "${file.name}": ${err.message}`);
+          }
+        }
+
+        if (loadedCount > 0) {
+          scheduleSave();
+          showToast(`${loadedCount} certificate${loadedCount > 1 ? "s" : ""} added to Appendix.`);
+        }
+      }
+
+      addCertToolbarBtn.addEventListener("click", () => {
+        certificatesSheet.scrollIntoView({ behavior: "smooth", block: "start" });
+        certMultiInput.click();
+      });
+
+      uploadCertsBtn.addEventListener("click", () => certMultiInput.click());
+
+      addEmptyCertSlotBtn.addEventListener("click", () => {
+        const card = createCertificateCard("Certificate / Credential Title", "Issuing Organization • Year", null);
+        certGrid.appendChild(card);
+        scheduleSave();
+        showToast("Added new certificate slot.");
+      });
+
+      certMultiInput.addEventListener("change", (e) => {
+        processMultipleCertificateFiles(e.target.files);
+        certMultiInput.value = "";
+      });
+
+      certSingleInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file && activeCertCardForUpload) {
+          try {
+            const dataUrl = await fileToCertificateDataUrl(file);
+            applyImageToCard(activeCertCardForUpload, dataUrl, file.name);
+            scheduleSave();
+            showToast("Certificate updated.");
+          } catch (err) {
+            showToast(`Could not load certificate: ${err.message}`);
+          }
+          activeCertCardForUpload = null;
+        }
+        certSingleInput.value = "";
+      });
+
+      // Drag and Drop support on Certificate Dropzone
+      certDropzone.addEventListener("click", () => certMultiInput.click());
+      certDropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          certMultiInput.click();
+        }
+      });
+      certDropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        certDropzone.classList.add("drag-over");
+      });
+      certDropzone.addEventListener("dragleave", () => {
+        certDropzone.classList.remove("drag-over");
+      });
+      certDropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        certDropzone.classList.remove("drag-over");
+        if (e.dataTransfer && e.dataTransfer.files) {
+          processMultipleCertificateFiles(e.dataTransfer.files);
+        }
+      });
+
+      certLayoutSelect.addEventListener("change", () => {
+        applyCertificatePreferences();
+        scheduleSave();
+      });
+
+      certPageBreakToggle.addEventListener("change", () => {
+        applyCertificatePreferences();
+        scheduleSave();
+      });
+
+      certIncludePrintToggle.addEventListener("change", () => {
+        applyCertificatePreferences();
+        scheduleSave();
+      });
+
+      window.triggerSlotUpload = function (el) {
+        const card = el.closest(".cert-card");
+        if (!card) return;
+        activeCertCardForUpload = card;
+        certSingleInput.click();
+      };
+
+      window.rotateCertCard = function (btn) {
+        const card = btn.closest(".cert-card");
+        if (!card) return;
+        const img = card.querySelector("img");
+        if (!img || card.classList.contains("is-empty")) {
+          showToast("Upload a certificate image first before rotating.");
+          return;
+        }
+        const currentRot = parseInt(card.dataset.rotation || "0", 10);
+        const nextRot = (currentRot + 90) % 360;
+        card.dataset.rotation = String(nextRot);
+        img.style.transform = nextRot === 0 ? "none" : `rotate(${nextRot}deg)`;
+        scheduleSave();
+      };
+
+      window.toggleCertGrayscale = function (btn) {
+        const card = btn.closest(".cert-card");
+        if (!card) return;
+        const img = card.querySelector("img");
+        if (!img || card.classList.contains("is-empty")) {
+          showToast("Upload a certificate image first.");
+          return;
+        }
+        const isGray = card.dataset.grayscale === "true";
+        const nextGray = !isGray;
+        card.dataset.grayscale = String(nextGray);
+        img.style.filter = nextGray ? "grayscale(100%) contrast(1.08)" : "none";
+        btn.textContent = nextGray ? "Color" : "B&W";
+        scheduleSave();
+      };
+
+      window.moveCertCard = function (btn, direction) {
+        const card = btn.closest(".cert-card");
+        if (!card || !card.parentElement) return;
+        if (direction < 0 && card.previousElementSibling) {
+          card.parentElement.insertBefore(card, card.previousElementSibling);
+          scheduleSave();
+        } else if (direction > 0 && card.nextElementSibling) {
+          card.parentElement.insertBefore(card.nextElementSibling, card);
+          scheduleSave();
+        }
+      };
+
+      window.removeCertCard = function (btn) {
+        const card = btn.closest(".cert-card");
+        if (card) {
+          card.remove();
+          scheduleSave();
+          showToast("Certificate card removed.");
+        }
+      };
+
+      window.addBulletToSection = function (btn) {
+        const section = btn.closest(".resume-section");
+        if (!section) return;
+        let list = section.querySelector(".bullet-list");
+        if (!list) {
+          list = document.createElement("ul");
+          list.className = "bullet-list";
+          section.appendChild(list);
+        }
+        const newLi = document.createElement("li");
+        newLi.className = "bullet-item";
+        newLi.innerHTML = `
+          <span class="bullet-text" contenteditable="true"><strong>Title / Credential</strong> | Issuing Organization — Date</span>
+          <span class="bullet-controls no-print">
+            <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add item below">+</button>
+            <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete item">×</button>
+          </span>
+        `;
+        list.appendChild(newLi);
+        newLi.querySelector(".bullet-text").focus();
+        scheduleSave();
+      };
+
+      window.addExperienceEntry = function (btn) {
+        const section = btn.closest(".resume-section");
+        if (!section) return;
+        const entry = document.createElement("div");
+        entry.className = "entry-item";
+        entry.innerHTML = `
+          <div class="entry-controls no-print">
+            <button type="button" class="mini-btn" onclick="removeEntry(this)" title="Remove this role">×</button>
+          </div>
+          <div class="entry-top">
+            <span class="entry-role" contenteditable="true">Role Title — Organization Name</span>
+            <span class="entry-date" contenteditable="true">Month Year – Present</span>
+          </div>
+          <div class="entry-meta">
+            <span contenteditable="true">Department / Focus Area</span>
+            <span contenteditable="true">City, Country</span>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Key achievement or technical responsibility — click to edit.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+          </ul>
+        `;
+        section.appendChild(entry);
+        entry.querySelector(".entry-role").focus();
+        scheduleSave();
+      };
+
+      window.addEducationEntry = function (btn) {
+        const section = btn.closest(".resume-section");
+        if (!section) return;
+        const entry = document.createElement("div");
+        entry.className = "entry-item";
+        entry.innerHTML = `
+          <div class="entry-controls no-print">
+            <button type="button" class="mini-btn" onclick="removeEntry(this)" title="Remove education">×</button>
+          </div>
+          <div class="entry-top">
+            <span class="entry-role" contenteditable="true">Degree or Program Title</span>
+            <span class="entry-date" contenteditable="true">Year – Year</span>
+          </div>
+          <div class="entry-meta">
+            <span contenteditable="true">University / Institution Name — GPA / Honors</span>
+            <span contenteditable="true">City, Country</span>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-text" contenteditable="true">Relevant coursework, thesis, or academic achievement.</span>
+              <span class="bullet-controls no-print">
+                <button type="button" class="mini-btn" onclick="addBullet(this)" title="Add bullet below">+</button>
+                <button type="button" class="mini-btn" onclick="removeBullet(this)" title="Delete bullet">×</button>
+              </span>
+            </li>
+          </ul>
+        `;
+        section.appendChild(entry);
+        entry.querySelector(".entry-role").focus();
+        scheduleSave();
+      };
+
+      window.removeEntry = function (btn) {
+        const entry = btn.closest(".entry-item");
+        if (entry) {
+          entry.remove();
+          scheduleSave();
+        }
+      };
+
+      window.addKvRow = function (btn) {
+        const section = btn.closest(".resume-section");
+        const list = section && section.querySelector(".kv-list");
+        if (!list) return;
+        const row = document.createElement("div");
+        row.className = "kv-row";
+        row.innerHTML = `
+          <span class="kv-label" contenteditable="true">Category:</span>
+          <span class="kv-value" contenteditable="true">Skill 1, Skill 2, Skill 3</span>
+          <span class="bullet-controls no-print">
+            <button type="button" class="mini-btn" onclick="addKvRowAfter(this)" title="Add row below">+</button>
+            <button type="button" class="mini-btn" onclick="removeKvRow(this)" title="Remove row">×</button>
+          </span>
+        `;
+        list.appendChild(row);
+        row.querySelector(".kv-label").focus();
+        scheduleSave();
+      };
+
+      window.addKvRowAfter = function (btn) {
+        const current = btn.closest(".kv-row");
+        if (!current) return;
+        const row = document.createElement("div");
+        row.className = "kv-row";
+        row.innerHTML = `
+          <span class="kv-label" contenteditable="true">Category:</span>
+          <span class="kv-value" contenteditable="true">Skill 1, Skill 2, Skill 3</span>
+          <span class="bullet-controls no-print">
+            <button type="button" class="mini-btn" onclick="addKvRowAfter(this)" title="Add row below">+</button>
+            <button type="button" class="mini-btn" onclick="removeKvRow(this)" title="Remove row">×</button>
+          </span>
+        `;
+        current.insertAdjacentElement("afterend", row);
+        row.querySelector(".kv-label").focus();
+        scheduleSave();
+      };
+
+      window.removeKvRow = function (btn) {
+        const row = btn.closest(".kv-row");
+        if (row && row.parentElement.children.length > 1) {
+          row.remove();
+          scheduleSave();
+        }
+      };
+
+      window.removeSection = function (btn) {
+        const section = btn.closest(".resume-section");
+        if (section) {
+          section.remove();
+          scheduleSave();
+        }
+      };
+
+      // Initialize application state
+      restoreFromStorage();
+    })();
+  </script>
+</body>
+</html>
